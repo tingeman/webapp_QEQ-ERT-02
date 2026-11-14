@@ -1,14 +1,4 @@
 services:
-  nginx:
-    build: 
-      context: ./nginx
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ../00_static_data/webapp_QEQ-ERT-02:/usr/share/nginx/staticfiles
-    restart: always
-
   webapp_qeqert02:
     build:
       dockerfile: Dockerfile
