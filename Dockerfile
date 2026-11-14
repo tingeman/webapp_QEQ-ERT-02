@@ -23,5 +23,5 @@ COPY --chown=plotly:plotly ./app /var/www/app/
 
 # Set up entrypoint etc
 EXPOSE 8050
-CMD ["gunicorn", "-b", "0.0.0.0:8050", "--reload", "index:server"]
+CMD ["gunicorn", "-b", "0.0.0.0:8050", "index:server"]
 #CMD ["/bin/bash"]
