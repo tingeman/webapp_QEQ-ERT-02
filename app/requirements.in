@@ -6,8 +6,12 @@
 # The first lock (2026.1) was compiled with --exclude-newer 2026-06-29: the versions pip would
 # have installed when the production image was last built from the then unpinned list (the
 # build date is not recorded; the launch playbook was last changed on 2026-06-28), and the
-# same versions as webapp_alive and webapp_nuki 2026.1.
+# same versions as webapp_alive and webapp_nuki 2026.1, except pandas (2.3.3, with its pytz
+# and tzdata; see below).
 # The lower bounds are those versions, the upper bounds the next major.
+#
+# pandas stays below 3: app_debug_page.py sets NaN into a boolean Series at import, which
+# pandas 3 refuses (TypeError, the worker does not boot); pandas 2.3 only warns.
 #
 # Dropped from the old unpinned list (not imported by the served app): chardet, ipdb, ipython
 # (app1.py and app_debug_page.py fall back to pdb), lxml, matplotlib-inline, numexpr, pytz,
