@@ -3,32 +3,34 @@
 # run python scripts/compile_lock.py to regenerate the hash-locked requirements.txt (see
 # README.md, "Release"). The Dockerfile installs only requirements.txt.
 #
-# The first lock (2026.1) was compiled with --exclude-newer 2026-06-29: the versions pip would
-# have installed when the production image was last built from the then unpinned list (the
-# build date is not recorded; the launch playbook was last changed on 2026-06-28), and the
-# same versions as webapp_alive and webapp_nuki 2026.1, except pandas (2.3.3, with its pytz
-# and tzdata; see below).
-# The lower bounds are those versions, the upper bounds the next major.
+# The versions are those running in production on 2026-12-11 (pip freeze of the running
+# container, Python 3.12.11), so the 2026.1 image behaves as before: the lock is compiled with
+# --constraints app/constraints-production-2025.txt, which holds every locked package to its
+# production version (the image runs Python 3.13; every one of these versions has 3.13 wheels or
+# is pure Python). The lower bounds admit those versions, the upper bounds the next major.
+# Upgrading (dash 4, pandas 3, gunicorn 26, ...) is a separate, deliberate release; see
+# README.md, "Release".
 #
 # pandas stays below 3: app_debug_page.py sets NaN into a boolean Series at import, which
-# pandas 3 refuses (TypeError, the worker does not boot); pandas 2.3 only warns.
+# pandas 3 refuses (TypeError, the worker does not boot); pandas 2.3 (production: 2.3.1)
+# only warns.
 #
 # Dropped from the old unpinned list (not imported by the served app): chardet, ipdb, ipython
-# (app1.py and app_debug_page.py fall back to pdb), lxml, matplotlib-inline, numexpr, pytz,
+# (app1.py and app_debug_page.py fall back to pdb), lxml, matplotlib-inline, numexpr,
 # and the dash-core-components, dash-html-components and dash-table stubs (part of dash since
 # 2.0). The offline processing scripts (db_preparation_thin.py, extract_temperatures_thin.py,
 # voltage_log_processing.py, pyabemls/) are not run in the image; they need pytables, lxml,
 # chardet and ipdb, which are not installed.
-dash>=4.3,<5
+dash>=3.1,<4
 dash-bootstrap-components>=2.0,<3
 flask>=3.1,<4
 werkzeug>=3.1,<4
-plotly>=6.8,<7
+plotly>=6.2,<7
 pandas>=2.3,<3
-numpy>=2.5,<3
-pyarrow>=24,<25
-pydantic>=2.13,<3
-pydantic-settings>=2.14,<3
-python-dotenv>=1.2,<2
+numpy>=2.3,<3
+pyarrow>=21,<22
+pydantic>=2.11,<3
+pydantic-settings>=2.10,<3
+python-dotenv>=1.1,<2
 python-dateutil>=2.9,<3
-gunicorn>=26,<27
+gunicorn>=23,<24
