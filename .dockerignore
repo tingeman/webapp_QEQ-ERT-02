@@ -1,0 +1,7 @@
+.git
+**/__pycache__
+# Data that local processing may leave in the working tree (ignored by git, never in the image)
+**/*.ftr
+**/static/ert_inversions
+**/log.txt
+**/logfile
